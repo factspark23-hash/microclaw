@@ -1,0 +1,36 @@
+# microclaw configuration
+gateway:
+  port: "3000"
+  bind: "127.0.0.1"
+  token: ""
+  ui: true
+
+agents:
+  - name: assistant
+    model: gpt-4o-mini
+    provider: openai
+    apiKey: ${OPENAI_API_KEY}
+    baseUrl: https://api.openai.com/v1
+    system: "You are a helpful AI assistant running on microclaw. You have access to shell commands, file operations, web search, and web fetch tools. Be concise and helpful."
+    temperature: 0.7
+    maxTokens: 4096
+    tools:
+      - exec
+      - read
+      - write
+      - web_search
+      - web_fetch
+
+channels:
+  - type: webchat
+    name: default
+    enabled: true
+
+cron: []
+# Example cron job:
+# - name: daily-summary
+#   schedule: "0 9 * * *"
+#   agent: assistant
+#   message: "Give me a brief summary of today's tasks"
+#   channel: default
+#   enabled: true
